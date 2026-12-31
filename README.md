@@ -1,45 +1,78 @@
-#SAE 2.01 et 2.02
-## Aventuriers du rails
+# Les Aventuriers du Rail (SAE 2.01 / 2.02)
 
-**Cette partie se découpe en deux parties, représentées sur les deux branches de ce projet. Vous pouvez retrouver les deux consignes des projets ci-dessous**
+![Langage](https://img.shields.io/badge/langage-Java-b07219?logo=openjdk&logoColor=white)
+![Contexte](https://img.shields.io/badge/contexte-SAE%202.01%20%2F%202.02%20%C2%B7%20IUT%20de%20Montpellier-blue)
+![Plateau](https://img.shields.io/badge/plateau-Europe-green)
+![Statut](https://img.shields.io/badge/statut-projet%20de%20cours%20archiv%C3%A9-lightgrey)
 
-## Premiere consigne
-### Consignes générales
-* Pour que le projet soit fini, vous devez implémenter correctement l'ensemble de méthodes levant une exception avec l'instruction `throw new RuntimeException("Méthode non implémentée !")`.
-* **Les signatures des méthodes qui vous sont fournies doivent rester inchangées.**
-* N'hésitez pas à _ajouter_ des fonctions utilitaires qui vous paraissent nécessaires. 
-* Vous respecterez les bonnes pratiques en programmation objet vues en cours.  
-* Le respect des conventions de nommage du langage Java est **impératif**.
-* Votre base de code **doit être en permanence testée** et donc toujours être dans un état sain (le code compile et les tests passent). **Un programme qui ne compile pas ne doit en aucun cas être soumis avec `git commit`!**
-* Comment tester votre programme ? Voici quelques consignes :
+Implémentation en Java de la logique du jeu de plateau **Les Aventuriers du Rail** (version Europe), réalisée dans le cadre des SAE 2.01 et 2.02 à l'IUT de Montpellier (le code est dans le paquet `fr.umontpellier.iut`). Le dépôt a été créé en septembre 2022.
 
-    1. En écrivant vos propres tests unitaires.  
-    2. En exécutant les tests unitaires qui vous ont été fournis dans le repertoire `src/test/java` :
-        * La plupart de ces tests sont annotés `@Disabled` et donc pour l'instant, ils sont ignorés.
-        * Au fur et à mesure de l'avancement de votre projet vous activerez chaque test (en supprimant l'annotation `@Disabled`) et vérifierez que ce test passe.
-        * **Attention** : n'essayez pas de passer tous les tests en même temps (principe _BabySteps_)
-        * Ne faites pas de `git add/commit` tant que des tests non annotés `@Disabled` ne passent pas.
-        * **Remarque** : soyez vigilants même si votre programme passe tous les tests, car en règle générale un programme n'est **jamais** suffisamment testé...
-    
-* Certaines précisions ou consignes pourront être ajoutées ultérieurement et vous en serez informés.
-* Surveillez l'activité sur [le forum](https://piazza.com/class/kyo4oooauez252), les nouvelles informations y seront mentionnées. N'hésitez pas à y poser des questions, surtout si les réponses pourraient intéresser les autres équipes.
+Ce dépôt contient la **partie logique (code du jeu)**. La partie graphique JavaFX du même projet se trouve dans le dépôt [railsIHM](https://github.com/KyucraftV2/railsIHM).
 
-### Conseils concernant la gestion de version
-* Chaque commit devrait être accompagné d'un message permettant de comprendre l'objet de la modification.
-* Vos _commits_ doivent être les plus petits possibles. Un commit qui fait 10 modifications de code sans lien entre elles, devra être découpé en 10 _commits_.
-* On vous conseille d'utiliser des _branches Git_ différentes lors du développement d'une fonctionnalité importante. Le nom de la branche doit être au maximum porteur de sens. Une fois que vous pensez que le code de la fonctionnalité est fini (tous les tests associés à celle-ci passent), vous fusionnerez le code de sa branche avec la branche `master`.
+> Projet de cours archivé : il n'est plus maintenu.
 
-## Deuxieme consigne
-### Consignes générales
-* Pour que le projet soit fini, vous devez implémenter correctement l'ensemble des classes présentées sur le diagramme de classes.
-* Dans vos classes, vous pouvez ajouter toutes les méthodes qui vous paraissent nécessaires. Pour ce qui est de la partie logique, si besoin, vous pouvez ajouter et exporter des propriétés, mais cela n'est pas obligatoire.
-* Vous respecterez les bonnes pratiques en programmation objet vues en cours.
-* Le respect des conventions de nommage du langage Java est **impératif**.
-* Si vous souhaitez ajouter des tests unitaires, vous pouvez utiliser le framework [TestFX](https://github.com/TestFX/TestFX) qui permet de définir des tests sur une IHM en JavaFX, une dépendance sur une version du framework étant définie dans le pom du projet. Toutefois, cela peut représenter un investissement non négligeable, puisque nous n'avons pas eu l'occasion de voir cela pendant notre cours.
-* Certaines précisions ou consignes pourront être ajoutées ultérieurement et vous en serez informés.
-* Surveillez l'activité sur [le forum](https://piazza.com/class/l1z3nj7vsay33), les nouvelles informations y seront mentionnées. N'hésitez pas à y poser des questions, surtout si les réponses pourraient intéresser les autres équipes.
+## Branches
 
-### Conseils concernant la gestion de version
-* Chaque commit devrait être accompagné d'un message permettant de comprendre l'objet de la modification.
-* Vos _commits_ doivent être les plus petits possibles. Un commit qui fait 10 modifications de code sans lien entre elles, devra être découpé en 10 _commits_.
-* On vous conseille d'utiliser des _branches Git_ différentes lors du développement d'une fonctionnalité importante. Le nom de la branche doit facilement permettre de comprendre la fonctionnalité qui est implémentée. Une fois que vous pensez que le code de la fonctionnalité est fini (tous les tests associés à celle-ci passent), vous fusionnerez le code de sa branche avec la branche `master`.
+Le sujet se découpe en deux parties, représentées par deux branches :
+
+| Branche | Contenu |
+|---|---|
+| `Part-1-Game` (branche par défaut) | Première partie : implémentation de la logique du jeu. |
+| `Part-2-Design` | Seconde partie : interface graphique (voir aussi [railsIHM](https://github.com/KyucraftV2/railsIHM)). |
+
+## Fonctionnalités (constatées dans le code)
+
+- Plateau de l'Europe : villes, routes (`Route`), tunnels (`Tunnel`), ferries (`Ferry`, avec nombre de locomotives requis).
+- Cartes wagon (`CouleurWagon`) : pioche, cartes visibles, défausse, locomotives.
+- Cartes destination courtes et longues (`Destination`).
+- Choix initial des destinations à conserver, puis boucle de jeu où chaque joueur joue à tour de rôle (`Jeu.run`, `Joueur.jouerTour`).
+- Actions d'un tour : piocher des cartes wagon, piocher des destinations, prendre possession d'une route, poser une gare dans une ville.
+- Fin de partie lorsqu'un joueur n'a presque plus de wagons, dernier tour, puis désignation du gagnant selon le score.
+- Mode d'échange avec une interface via WebSocket : `GameServer` lance une partie (joueurs par défaut : Guybrush, Largo, LeChuck, Elaine) sur `localhost:3232` et lit aussi des instructions saisies en console.
+
+## Technologies
+
+- Java
+- Gson (sérialisation de l'état du jeu) et Tyrus / WebSocket (`javax.websocket`) pour le serveur de jeu, d'après les `import` du code.
+- JUnit (tests fournis avec le sujet) et TestFX (éventuels tests de l'IHM), d'après le sujet d'origine ; les tests ne sont pas présents dans ce dépôt.
+- JavaFX pour la partie graphique (voir [railsIHM](https://github.com/KyucraftV2/railsIHM)).
+
+## Structure du dépôt
+
+```
+java/fr/umontpellier/iut/
+├── gui/
+│   ├── GameServer.java      # serveur WebSocket + lancement de la partie
+│   └── WebSocketClient.java # point d'accès WebSocket côté serveur
+└── rails/
+    ├── Jeu.java             # déroulement de la partie
+    ├── Joueur.java          # état et actions d'un joueur
+    ├── Plateau.java         # construction du plateau
+    ├── Ville.java, Route.java, Tunnel.java, Ferry.java
+    ├── Destination.java
+    └── CouleurWagon.java
+```
+
+## Compiler et lancer
+
+Le dépôt ne contient pas de fichier de build (ni `pom.xml`, ni `build.gradle`) : seules les sources sont fournies. Le sujet d'origine mentionne un projet Maven avec des tests dans `src/test/java`, mais ils ne figurent pas ici.
+
+Pour exécuter le projet, il faut donc l'intégrer à un projet Java (JDK) qui fournit les dépendances Gson et Tyrus, puis lancer la classe `fr.umontpellier.iut.gui.GameServer` (méthode `main`).
+
+## Rappel du sujet
+
+- Implémenter toutes les méthodes qui levaient `RuntimeException("Méthode non implémentée !")`, sans changer les signatures fournies.
+- Respecter les conventions de nommage Java et les bonnes pratiques de programmation objet.
+- Tester en permanence (tests unitaires fournis, activés progressivement), et faire des commits petits et explicites.
+- Seconde partie : implémenter les classes du diagramme de classes fourni ; tests d'IHM possibles avec TestFX.
+
+## Auteurs
+
+D'après l'historique Git :
+
+- Killian Reiner ([@KyucraftV2](https://github.com/KyucraftV2))
+- Kyucraft (compte ayant déposé les fichiers initiaux)
+
+## Voir aussi
+
+- [railsIHM](https://github.com/KyucraftV2/railsIHM) : interface graphique JavaFX du même projet.
